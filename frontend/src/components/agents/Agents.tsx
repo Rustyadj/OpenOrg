@@ -10,7 +10,7 @@ import {
 } from 'lucide-react';
 
 type AgentTab = 'overview' | 'dashboard' | 'skills' | 'plugins' | 'memory' | 'tools' | 'permissions' | 'activity' | 'marketplace';
-type SkillSource = 'all' | 'clawhub' | 'github' | 'hermes' | 'codex' | 'claude-code' | 'custom';
+type SkillSource = 'all' | 'clawhub' | 'github' | 'hermes' | 'codex' | 'claude-code' | 'claude-design' | 'custom';
 
 const TABS: { id: AgentTab; label: string; icon: React.ComponentType<any> }[] = [
   { id: 'overview',     label: 'Overview',         icon: BarChart3 },
@@ -140,14 +140,16 @@ const SKILLS_DATA: SkillData[] = [
   { id: 'sk2', name: 'Summarization Pro', source: 'clawhub', compatibility: ['All models'], version: '1.8.0', installed: true, permissionsRequired: ['memory:read'], lastUpdated: '2026-05-28', assignedAgents: ['Hermes', 'Freida'], description: 'Multi-source document summarization with citations', category: 'Research' },
   { id: 'sk3', name: 'SQL Executor', source: 'github', compatibility: ['gpt-4o', 'gemini-2.5-pro'], version: '3.1.2', installed: true, permissionsRequired: ['database:read', 'tools:execute'], lastUpdated: '2026-05-15', assignedAgents: ['Nexus'], description: 'Safe read-only SQL query execution against warehouse', category: 'Data' },
   { id: 'sk4', name: 'Threat Detection', source: 'hermes', compatibility: ['claude-opus-4-8', 'gpt-4o'], version: '1.2.0', installed: true, permissionsRequired: ['logs:read', 'alerts:write'], lastUpdated: '2026-06-05', assignedAgents: ['Sentinel'], description: 'Pattern-based threat detection across system logs', category: 'Security' },
-  { id: 'sk5', name: 'Code Review', source: 'claude-code', compatibility: ['claude-sonnet-4-6', 'claude-opus-4-8'], version: '4.1.0', installed: true, permissionsRequired: ['files:read'], lastUpdated: '2026-06-07', assignedAgents: ['Hermes'], description: 'Automated code review with security and quality checks', category: 'Dev' },
+  { id: 'sk5', name: 'Code Review', source: 'claude-code', compatibility: ['claude-sonnet-4-6', 'claude-opus-4-8'], version: '4.4.0', installed: true, permissionsRequired: ['files:read'], lastUpdated: '2026-06-14', assignedAgents: ['Hermes'], description: 'Automated code review with security and quality checks', category: 'Dev' },
   { id: 'sk6', name: 'Memory Compaction', source: 'codex', compatibility: ['All models'], version: '2.0.3', installed: true, permissionsRequired: ['memory:read', 'memory:write'], lastUpdated: '2026-05-20', assignedAgents: ['Lisa', 'Hermes', 'Freida'], description: 'Compress and index agent memory vaults', category: 'Memory' },
   { id: 'sk7', name: 'Chart Generator', source: 'github', compatibility: ['gemini-2.5-pro', 'gpt-4o'], version: '1.4.1', installed: false, permissionsRequired: ['files:write', 'tools:execute'], lastUpdated: '2026-05-10', assignedAgents: [], description: 'Auto-generate charts from structured data', category: 'Data' },
   { id: 'sk8', name: 'Legal Drafting', source: 'custom', compatibility: ['claude-opus-4-8'], version: '0.9.2', installed: false, permissionsRequired: ['files:read', 'files:write'], lastUpdated: '2026-04-30', assignedAgents: [], description: 'Custom in-house legal document drafting skill', category: 'Writing' },
-  { id: 'sk9', name: 'Ticket Router', source: 'clawhub', compatibility: ['claude-haiku-4-5', 'gpt-4o-mini'], version: '3.7.0', installed: true, permissionsRequired: ['tasks:write', 'notifications:write'], lastUpdated: '2026-06-04', assignedAgents: ['Freida'], description: 'Intelligent ticket classification and routing', category: 'Support' },
-  { id: 'sk10', name: 'Fact Checker', source: 'claude-code', compatibility: ['claude-sonnet-4-6', 'claude-opus-4-8'], version: '2.2.0', installed: false, permissionsRequired: ['internet', 'memory:read'], lastUpdated: '2026-06-06', assignedAgents: [], description: 'Cross-reference claims against verified sources', category: 'Research' },
+  { id: 'sk9', name: 'Ticket Router', source: 'clawhub', compatibility: ['claude-haiku-4-5-20251001', 'gpt-4o-mini'], version: '3.7.0', installed: true, permissionsRequired: ['tasks:write', 'notifications:write'], lastUpdated: '2026-06-04', assignedAgents: ['Freida'], description: 'Intelligent ticket classification and routing', category: 'Support' },
+  { id: 'sk10', name: 'Fact Checker', source: 'claude-code', compatibility: ['claude-sonnet-4-6', 'claude-opus-4-8'], version: '2.5.0', installed: false, permissionsRequired: ['internet', 'memory:read'], lastUpdated: '2026-06-13', assignedAgents: [], description: 'Cross-reference claims against verified sources', category: 'Research' },
   { id: 'sk11', name: 'Anomaly Detector', source: 'hermes', compatibility: ['All models'], version: '1.6.4', installed: true, permissionsRequired: ['metrics:read', 'alerts:write'], lastUpdated: '2026-06-03', assignedAgents: ['Sentinel'], description: 'Statistical anomaly detection across time-series data', category: 'Security' },
   { id: 'sk12', name: 'Brand Voice', source: 'custom', compatibility: ['claude-sonnet-4-6', 'claude-opus-4-8'], version: '1.1.0', installed: true, permissionsRequired: ['files:read'], lastUpdated: '2026-05-25', assignedAgents: ['Lisa'], description: 'Enforces brand tone and style across all outputs', category: 'Writing' },
+  { id: 'sk13', name: 'UI Spec Generator', source: 'claude-design', compatibility: ['claude-sonnet-4-6', 'claude-opus-4-8', 'claude-fable-5'], version: '1.0.0', installed: false, permissionsRequired: ['files:read', 'files:write'], lastUpdated: '2026-06-15', assignedAgents: [], description: 'Generate structured UI specs and component blueprints from natural language', category: 'Design' },
+  { id: 'sk14', name: 'Design Review', source: 'claude-design', compatibility: ['claude-sonnet-4-6', 'claude-fable-5'], version: '1.0.0', installed: false, permissionsRequired: ['files:read'], lastUpdated: '2026-06-15', assignedAgents: [], description: 'Audit designs for accessibility, consistency, and brand alignment', category: 'Design' },
 ];
 
 const PLUGINS_DATA: SkillData[] = [
@@ -156,7 +158,8 @@ const PLUGINS_DATA: SkillData[] = [
   { id: 'pl3', name: 'Jira Sync', source: 'hermes', compatibility: ['All models'], version: '2.1.0', installed: false, permissionsRequired: ['projects:write', 'tickets:write'], lastUpdated: '2026-05-18', assignedAgents: [], description: 'Sync tasks and tickets with Jira projects', category: 'PM' },
   { id: 'pl4', name: 'Figma Reader', source: 'codex', compatibility: ['claude-opus-4-8', 'gpt-4o'], version: '1.0.3', installed: false, permissionsRequired: ['files:read'], lastUpdated: '2026-05-30', assignedAgents: [], description: 'Read and describe Figma design files', category: 'Design' },
   { id: 'pl5', name: 'Linear Tracker', source: 'clawhub', compatibility: ['All models'], version: '2.8.0', installed: true, permissionsRequired: ['issues:read', 'issues:write'], lastUpdated: '2026-06-06', assignedAgents: ['Lisa', 'Hermes'], description: 'Create and manage Linear issues from agent context', category: 'PM' },
-  { id: 'pl6', name: 'PDF Parser', source: 'claude-code', compatibility: ['All models'], version: '3.0.1', installed: true, permissionsRequired: ['files:read'], lastUpdated: '2026-06-07', assignedAgents: ['Hermes', 'Freida', 'Nexus'], description: 'Extract structured content from PDF documents', category: 'Docs' },
+  { id: 'pl6', name: 'PDF Parser', source: 'claude-code', compatibility: ['All models'], version: '3.2.0', installed: true, permissionsRequired: ['files:read'], lastUpdated: '2026-06-14', assignedAgents: ['Hermes', 'Freida', 'Nexus'], description: 'Extract structured content from PDF documents', category: 'Docs' },
+  { id: 'pl9', name: 'Claude Design Bridge', source: 'claude-design', compatibility: ['claude-sonnet-4-6', 'claude-opus-4-8', 'claude-fable-5'], version: '1.0.0', installed: false, permissionsRequired: ['files:read', 'files:write'], lastUpdated: '2026-06-15', assignedAgents: [], description: 'Import assets and design specs directly from Claude Design into agent context', category: 'Design' },
   { id: 'pl7', name: 'Email Sender', source: 'custom', compatibility: ['claude-sonnet-4-6', 'gpt-4o'], version: '0.8.1', installed: false, permissionsRequired: ['email:send'], lastUpdated: '2026-05-12', assignedAgents: [], description: 'Compose and send emails via connected mailbox', category: 'Comms' },
   { id: 'pl8', name: 'Calendar Bridge', source: 'hermes', compatibility: ['All models'], version: '1.5.2', installed: true, permissionsRequired: ['calendar:read', 'calendar:write'], lastUpdated: '2026-05-29', assignedAgents: ['Lisa'], description: 'Read and create calendar events across providers', category: 'Comms' },
 ];
@@ -178,7 +181,8 @@ const ACTIVITY_LOG = [
 
 const MARKETPLACE_ITEMS = [
   { id: 'm1', name: 'AutoDoc', source: 'clawhub', type: 'skill', description: 'Auto-generate documentation from code and comments', rating: 4.8, downloads: 2400, installed: false, category: 'Dev', new: true },
-  { id: 'm2', name: 'Vision Analyzer', source: 'claude-code', type: 'skill', description: 'Image and screenshot analysis with structured output', rating: 4.9, downloads: 5100, installed: false, category: 'Vision', new: true },
+  { id: 'm2', name: 'Vision Analyzer', source: 'claude-code', type: 'skill', description: 'Image and screenshot analysis with structured output', rating: 4.9, downloads: 5100, installed: false, category: 'Vision', new: false },
+  { id: 'm7', name: 'Brand Refresh Assistant', source: 'claude-design', type: 'skill', description: 'Audit and regenerate brand assets using Claude Design standards', rating: 4.8, downloads: 1200, installed: false, category: 'Design', new: true },
   { id: 'm3', name: 'Notion Sync', source: 'hermes', type: 'plugin', description: 'Two-way sync with Notion databases and pages', rating: 4.6, downloads: 3200, installed: false, category: 'Docs', new: false },
   { id: 'm4', name: 'Sentiment Tracker', source: 'codex', type: 'skill', description: 'Real-time sentiment analysis across communication channels', rating: 4.4, downloads: 1800, installed: false, category: 'Analysis', new: false },
   { id: 'm5', name: 'Audio Transcription', source: 'clawhub', type: 'plugin', description: 'Transcribe and summarize audio recordings', rating: 4.7, downloads: 4300, installed: false, category: 'Media', new: false },
@@ -483,7 +487,7 @@ function TasksByAgentChart() {
   const segments = [
     { label: 'Hermes-7',  pct: 42, count: 600, color: '#10b981' },
     { label: 'Codex',     pct: 28, count: 400, color: '#8b5cf6' },
-    { label: 'Claude-3.5',pct: 18, count: 257, color: '#3b82f6' },
+    { label: 'Claude Sonnet 4.6',pct: 18, count: 257, color: '#3b82f6' },
     { label: 'OpenClaw',  pct: 12, count: 172, color: '#f59e0b' },
   ];
   const total = 1429;
@@ -523,7 +527,7 @@ function RecentActivityPanel() {
   const items = [
     { agent: 'Hermes-7',   color: '#8b5cf6', action: 'Completed workflow analysis',  time: '2m ago'  },
     { agent: 'Codex',      color: '#10b981', action: 'Deployed code optimization',    time: '8m ago'  },
-    { agent: 'Claude-3.5', color: '#3b82f6', action: 'Generated board summary',       time: '15m ago' },
+    { agent: 'Claude Sonnet 4.6', color: '#3b82f6', action: 'Generated board summary',       time: '15m ago' },
     { agent: 'OpenClaw',   color: '#f59e0b', action: 'Monitored security event',      time: '21m ago' },
     { agent: 'Hermes-7',   color: '#8b5cf6', action: 'Updated memory context',        time: '32m ago' },
   ];
@@ -853,8 +857,9 @@ function SkillsPluginsTab({ items, type }: { items: SkillData[]; type: 'skill' |
     { id: 'github',    label: 'GitHub',        icon: Github },
     { id: 'hermes',    label: 'Hermes',        icon: Bot },
     { id: 'codex',     label: 'Codex',         icon: Code2 },
-    { id: 'claude-code', label: 'Claude Code', icon: Terminal },
-    { id: 'custom',    label: 'Custom',        icon: Upload },
+    { id: 'claude-code',   label: 'Claude Code',   icon: Terminal },
+    { id: 'claude-design', label: 'Claude Design', icon: Sliders },
+    { id: 'custom',        label: 'Custom',         icon: Upload },
   ];
 
   const filtered = items.filter(i =>
@@ -1139,9 +1144,9 @@ function MarketplaceTab() {
           ))}
         </div>
         <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap' }}>
-          {(['all', 'clawhub', 'github', 'hermes', 'codex', 'claude-code', 'custom'] as SkillSource[]).map(s => (
+          {(['all', 'clawhub', 'github', 'hermes', 'codex', 'claude-code', 'claude-design', 'custom'] as SkillSource[]).map(s => (
             <button key={s} onClick={() => setSourceFilter(s)} style={{ padding: '4px 9px', border: '1px solid var(--border)', borderRadius: 99, background: sourceFilter === s ? 'var(--accent-soft)' : 'transparent', color: sourceFilter === s ? 'var(--accent)' : 'var(--text-muted)', fontSize: 10, cursor: 'pointer', fontWeight: sourceFilter === s ? 600 : 400 }}>
-              {s === 'all' ? 'All Sources' : s === 'claude-code' ? 'Claude Code' : s.charAt(0).toUpperCase() + s.slice(1)}
+              {s === 'all' ? 'All Sources' : s === 'claude-code' ? 'Claude Code' : s === 'claude-design' ? 'Claude Design' : s.charAt(0).toUpperCase() + s.slice(1)}
             </button>
           ))}
         </div>
@@ -1197,8 +1202,9 @@ function SourceBadge({ source, small = false }: { source: SkillSource; small?: b
     github:      { label: 'GitHub',      color: '#a78bfa', bg: 'rgba(139,92,246,0.1)' },
     hermes:      { label: 'Hermes',      color: '#f59e0b', bg: 'rgba(245,158,11,0.1)' },
     codex:       { label: 'Codex',       color: '#60a5fa', bg: 'rgba(59,130,246,0.1)' },
-    'claude-code': { label: 'Claude Code', color: '#f97316', bg: 'rgba(249,115,22,0.1)' },
-    custom:      { label: 'Custom',      color: '#9ca3af', bg: 'rgba(156,163,175,0.1)' },
+    'claude-code':   { label: 'Claude Code',   color: '#f97316', bg: 'rgba(249,115,22,0.1)' },
+    'claude-design': { label: 'Claude Design', color: '#e879f9', bg: 'rgba(232,121,249,0.1)' },
+    custom:          { label: 'Custom',         color: '#9ca3af', bg: 'rgba(156,163,175,0.1)' },
   };
   const c = cfg[source] || { label: source, color: 'var(--text-muted)', bg: 'transparent' };
   return <span style={{ fontSize: small ? 9 : 10, fontWeight: 600, color: c.color, background: c.bg, borderRadius: 99, padding: small ? '1px 6px' : '2px 8px' }}>{c.label}</span>;
@@ -1290,9 +1296,10 @@ function NewAgentModal({ onClose }: { onClose: () => void }) {
             <div style={{ display: 'grid', gap: 6 }}>
               <span style={{ fontSize: 10, color: 'var(--text-muted)', fontWeight: 600 }}>Model</span>
               <select value={form.model} onChange={e => set('model', e.target.value)} style={{ height: 34, border: '1px solid var(--border)', borderRadius: 6, background: 'var(--surface-inset)', color: 'var(--text-primary)', padding: '0 10px', fontSize: 12 }}>
-                <option value="claude-sonnet-4-6">claude-sonnet-4-6</option>
+                <option value="claude-fable-5">claude-fable-5</option>
                 <option value="claude-opus-4-8">claude-opus-4-8</option>
-                <option value="claude-haiku-4-5">claude-haiku-4-5</option>
+                <option value="claude-sonnet-4-6">claude-sonnet-4-6</option>
+                <option value="claude-haiku-4-5-20251001">claude-haiku-4-5-20251001</option>
                 <option value="gpt-4o">gpt-4o</option>
                 <option value="gpt-4o-mini">gpt-4o-mini</option>
                 <option value="gemini-1.5-pro">gemini-1.5-pro</option>

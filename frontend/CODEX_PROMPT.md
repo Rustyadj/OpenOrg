@@ -126,7 +126,7 @@ const MEMBERS = [
   { id:'mr', name:'Michael Roberts', email:'michael@avraxe.com', role:'CFO', type:'Human', joined:'Jan 15, 2024', status:'Active' },
   { id:'sc', name:'Sarah Chen', email:'sarah@avraxe.com', role:'CTO', type:'Human', joined:'Jan 18, 2024', status:'Active' },
   { id:'h7', name:'Hermes-7', email:'hermes@agents.openclaw.ai', role:'Chief of Staff (AI)', type:'AI Agent', joined:'Jan 20, 2024', status:'Active' },
-  { id:'c3', name:'Claude-3.5', email:'claude@agents.anthropic.com', role:'Strategy Advisor (AI)', type:'AI Agent', joined:'Jan 22, 2024', status:'Active' },
+  { id:'c3', name:'Claude Sonnet 4.6', email:'claude@agents.anthropic.com', role:'Strategy Advisor (AI)', type:'AI Agent', joined:'Jan 22, 2024', status:'Active' },
   { id:'g1', name:'Gemini-1.5', email:'gemini@agents.google.com', role:'Risk Advisor (AI)', type:'AI Agent', joined:'Jan 25, 2024', status:'Standby' },
   { id:'og', name:'OpenClaw Governor', email:'governor@openclaw.systems', role:'Governance (AI)', type:'AI Agent', joined:'Jan 28, 2024', status:'Active' },
 ];
@@ -179,7 +179,7 @@ const ACTIVITY = [
   { time:'May 20, 2025 • 9:15 AM', icon:'user', text:'New board member Hermes-7 joined the board' },
   { time:'May 19, 2025 • 4:42 PM', icon:'calendar', text:'Meeting "Board Meeting – May 2025" scheduled' },
   { time:'May 18, 2025 • 2:08 PM', icon:'proposal', text:'Proposal "Budget Allocation Q2" moved to voting' },
-  { time:'May 18, 2025 • 11:33 AM', icon:'ai', text:'Claude-3.5 submitted recommendation on proposal #41' },
+  { time:'May 18, 2025 • 11:33 AM', icon:'ai', text:'Claude Sonnet 4.6 submitted recommendation on proposal #41' },
 ];
 ```
 
