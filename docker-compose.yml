@@ -1,5 +1,3 @@
-version: '3.9'
-
 services:
   openclaw-pgvector:
     image: pgvector/pgvector:pg16
@@ -78,6 +76,34 @@ services:
       - "3000:80"
     depends_on:
       - openclaw-memory-service
+    profiles:
+      - prod
+
+  openclaw-frontend-dev:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.dev
+    container_name: openclaw-frontend
+    restart: unless-stopped
+    ports:
+      - "3000:5173"
+    volumes:
+      - ./frontend/src:/app/src
+      - ./frontend/index.html:/app/index.html
+      - ./frontend/public:/app/public
+      - ./frontend/vite.config.ts:/app/vite.config.ts
+      - ./frontend/tailwind.config.ts:/app/tailwind.config.ts
+      - ./frontend/tsconfig.json:/app/tsconfig.json
+      - ./frontend/tsconfig.node.json:/app/tsconfig.node.json
+      - ./frontend/postcss.config.js:/app/postcss.config.js
+    environment:
+      VITE_API_BASE_URL: http://localhost:4000
+      VITE_ALLOW_DEMO_AUTH: "true"
+      VITE_APP_NAME: OpenOrg
+    depends_on:
+      - openclaw-memory-service
+    profiles:
+      - dev
 
 volumes:
   pgvector_data:

@@ -57,7 +57,7 @@ function NavigationItem({ item, expanded }: { item: NavItem; expanded: boolean }
         [
           'sidebar-nav-item relative mx-2 flex items-center gap-3 rounded-lg px-3 py-2',
           'text-avai-muted transition-colors hover:bg-white/5 hover:text-avai-text',
-          isActive ? 'border-l-2 border-avai-accent bg-white/[0.045] text-avai-text' : '',
+          isActive ? 'bg-white/[0.06] text-avai-text' : '',
         ].join(' ')
       }
     >
@@ -92,11 +92,11 @@ export function Sidebar({ expanded, onMouseEnter, onMouseLeave }: SidebarProps) 
     >
       {/* Logo / wordmark */}
       <div className="flex h-12 shrink-0 items-center overflow-hidden px-3">
-        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-white/10 bg-white text-xs font-bold text-black">
+        <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md border border-white/10 bg-white/10 text-xs font-bold text-avai-text">
           A
         </span>
         <span
-          className="overflow-hidden whitespace-nowrap text-base font-semibold text-avai-text transition-all duration-150"
+          className="overflow-hidden whitespace-nowrap text-sm font-medium text-avai-text transition-all duration-150"
           style={{ maxWidth: expanded ? '160px' : '0px', opacity: expanded ? 1 : 0, marginLeft: expanded ? '10px' : '0px' }}
         >
           AVAI
